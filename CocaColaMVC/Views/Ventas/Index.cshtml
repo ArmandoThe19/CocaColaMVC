@@ -1,0 +1,37 @@
+﻿@model IEnumerable<CocaColaMVC.Models.Venta>
+
+@{
+    ViewData["Title"] = "Listado de Ventas";
+}
+
+<div class="container mt-4">
+    <h2>Ventas Registradas</h2>
+
+    <p>
+        <a asp-action="Create" class="btn btn-success">Nueva Venta</a>
+    </p>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID Venta</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>ID Cliente</th>
+                <th>ID Canal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.IdVenta</td>
+                    <td>@item.FechaVenta</td>
+                    <td>@item.TotalVenta</td>
+                    <td>@item.IdCliente</td>
+                    <td>@item.IdCanal</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
